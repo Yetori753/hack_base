@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust Hacker Academy — курс по Rust и низкоуровневому коду</title>
+<meta name="description" content="Rust Hacker Academy — курс по Rust: сеть, память, процессор, ядро ОС. Доступ навсегда за 0.2 SOL.">
+<meta name="theme-color" content="#24283b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2324283b'/%3E%3Ctext x='16' y='23' font-size='20' font-family='monospace' font-weight='bold' fill='%237aa2f7' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+
+<!-- ===================== ОФОРМЛЕНИЕ (текст здесь не правится) ===================== -->
+<style>
+:root{--bg:#24283b;--line:#3b4261;--text:#c0caf5;--muted:#8089b3;--white:#e6e9f7;--accent:#7aa2f7;--green:#9ece6a;--mono:"JetBrains Mono","Fira Code","DejaVu Sans Mono",Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 var(--mono);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--white)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--bg);color:var(--white);padding:8px 14px;border:1px solid var(--line);z-index:10}
+.skip:focus{left:8px}
+
+/* переключение языка: показываем только текст выбранного языка */
+html[lang="ru"] .en{display:none}
+html[lang="en"] .ru{display:none}
+
+header,main,footer{width:100%;max-width:680px;margin:0 auto;padding-left:22px;padding-right:22px}
+header{padding-top:28px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+header .brand{color:var(--muted);text-decoration:none}
+header .brand:hover{color:var(--white)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);padding:4px 11px;cursor:pointer}
+.lang button:hover{color:var(--white)}
+.lang button[aria-pressed="true"]{background:var(--line);color:var(--white)}
+
+h1{margin:72px 0 0;font-size:clamp(38px,10vw,72px);line-height:1.05;letter-spacing:-.02em;color:var(--white);font-weight:800}
+.sub{margin:16px 0 0;font-size:19px;color:var(--accent)}
+.hook{margin:56px 0 0;font-size:clamp(22px,5vw,30px);line-height:1.3;color:var(--white);font-weight:700}
+h2{margin:64px 0 16px;font-size:24px;line-height:1.25;color:var(--white);font-weight:800}
+h3{margin:32px 0 8px;font-size:19px;line-height:1.3;color:var(--accent);font-weight:800}
+p{margin:0 0 18px}
+.buy{margin:64px 0 0;padding-top:40px;border-top:1px solid var(--line)}
+.price{margin:0 0 4px;font-size:clamp(34px,9vw,52px);font-weight:800;color:var(--white);line-height:1.1}
+.price span{color:var(--green)}
+.btn{display:inline-block;margin-top:12px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:800;font-size:18px;padding:14px 28px;border-radius:8px;transition:background .15s}
+.btn:hover{background:var(--white);color:var(--bg)}
+.note{margin:18px 0 0;font-size:14px;color:var(--muted)}
+footer{padding-top:72px;padding-bottom:48px;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (max-width:480px){body{font-size:16px}h1{margin-top:48px}}
+</style>
+</head>
+<body>
+
+<!--
+  ===================== КАК РЕДАКТИРОВАТЬ ТЕКСТ =====================
+  Каждый текст написан дважды, рядом:
+     <span class="ru">русский</span><span class="en">English</span>
+  Меняйте слова внутри тегов. Чтобы добавить пункт в структуру курса,
+  скопируйте пару <h3> + <p> целиком и замените текст.
+  Название страницы и описание для поисковиков — в блоке <script> внизу (TEXT).
+-->
+
+<a class="skip" href="#main"><span class="ru">Перейти к содержимому</span><span class="en">Skip to content</span></a>
+
+<header>
+  <a class="brand" href="#main">rust-hacker.academy</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Название и подзаголовок -->
+  <h1>Rust Hacker Academy</h1>
+  <p class="sub">
+    <span class="ru">Базированный курс по Rust и низкоуровневому коду.</span>
+    <span class="en">The based course on Rust and low-level code.</span>
+  </p>
+
+  <!-- Вступление -->
+  <p class="hook">
+    <span class="ru">Код работает. А ты знаешь почему?</span>
+    <span class="en">The code works. But do you know why?</span>
+  </p>
+  <p>
+    <span class="ru">Фреймворки меняются. База остаётся. Процессор, память, Linux, ядро — разберём, что на самом деле происходит, когда ты запускаешь программу.</span>
+    <span class="en">Frameworks change. The fundamentals stay. CPU, memory, Linux, the kernel — we'll break down what really happens when you run a program.</span>
+  </p>
+  <p>
+    <span class="ru">Почему тормозит. Откуда лезут баги. Где твой код тратит ресурсы впустую. Хватит гадать — пора понимать.</span>
+    <span class="en">Why it's slow. Where the bugs come from. Where your code wastes resources. Stop guessing — start understanding.</span>
+  </p>
+  <p>
+    <span class="ru">Никакой магии под капотом. Только инженерия.</span>
+    <span class="en">No magic under the hood. Just engineering.</span>
+  </p>
+  <p>
+    <span class="ru">Rust Hacker Academy — чтобы писать код и знать, что ты делаешь.</span>
+    <span class="en">Rust Hacker Academy — to write code and know what you're doing.</span>
+  </p>
+
+  <!-- Структура курса: чтобы добавить пункт, скопируйте пару <h3> + <p> -->
+  <h2><span class="ru">Структура курса</span><span class="en">Course structure</span></h2>
+
+  <h3><span class="ru">Хакинг на Rust</span><span class="en">Hacking in Rust</span></h3>
+  <p>
+    <span class="ru">От Hello World до рабочих инструментов. Пишешь логгер нажатий, TCP-сканер портов, сниффер пакетов, XOR-шифр и перебор, и многое другое, книга в постоянной активной разработке и новый контент будет постепенно добавлятся. Каждый шаг разбираем: что это, зачем нужно и где применяют.</span>
+    <span class="en">From Hello World to working tools. You write a keylogger, a TCP port scanner, a packet sniffer, an XOR cipher and a brute-forcer, and much more; the book is constantly active, and new content will be added gradually. We break down every step: what it is, why it matters and where it's used.</span>
+  </p>
+
+  <h3><span class="ru">Системы на Rust</span><span class="en">Systems in Rust</span></h3>
+  <p>
+    <span class="ru">Теория по основным понятиям языка: владение, заимствования, типы, трейты, память. Потом пишешь ядро операционной системы с нуля.</span>
+    <span class="en">Theory of the core concepts of the language: ownership, borrowing, types, traits, memory. Then you write an operating system kernel from scratch.</span>
+  </p>
+
+  <h3>Network Programming with Rust</h3>
+  <p>
+    <span class="ru">Как программы общаются по сети. TCP и UDP, форматы данных и протоколы, потоки и каналы, HTTP и безопасность.</span>
+    <span class="en">How programs talk over the network. TCP and UDP, data formats and protocols, threads and channels, HTTP and security.</span>
+  </p>
+
+  <h3>Computer Science</h3>
+  <p>
+    <span class="ru">Ассемблер x64 и устройство компьютера. Биты и память, пишем на ассемблере, ядро и файлы, потоки и синхронизация, архитектура процессора.</span>
+    <span class="en">x64 assembly and how a computer works. Bits and memory, writing in assembly, kernel and files, threads and synchronization, CPU architecture.</span>
+  </p>
+
+  <!-- Цена и кнопка. Ссылка кнопки: href="..." (одна на оба языка) -->
+  <section class="buy" aria-labelledby="buy-title">
+    <p class="price" id="buy-title"><span>0.2</span> SOL</p>
+    <p>
+      <span class="ru">Один платёж. Доступ ко всему курсу навсегда.</span>
+      <span class="en">One payment. Lifetime access to the whole course.</span>
+    </p>
+    <a class="btn" id="buy-btn" href="https://rust-hacker-academy.rustyacademy.workers.dev" rel="noopener">
+      <span class="ru">Купить курс за 0.2 SOL ↗</span>
+      <span class="en">Buy the course for 0.2 SOL ↗</span>
+    </a>
+    <p class="note">
+      <span class="ru">Оплата в Solana: подключаешь кошелёк и подтверждаешь перевод. Доступ привязан к этому кошельку.</span>
+      <span class="en">Pay in Solana: connect your wallet and confirm the transfer. Access is tied to that wallet.</span>
+    </p>
+  </section>
+</main>
+
+<footer>rust hacker academy @ low-level code solutions</footer>
+
+<!-- ===================== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ===================== -->
+<script>
+// Название вкладки и описание для поисковиков на двух языках
+var TEXT = {
+  ru: {
+    title: "Rust Hacker Academy — курс по Rust и низкоуровневому коду",
+    desc:  "Rust Hacker Academy — курс по Rust: сеть, память, процессор, ядро ОС. Доступ навсегда за 0.2 SOL."
+  },
+  en: {
+    title: "Rust Hacker Academy — a course on Rust and low-level code",
+    desc:  "Rust Hacker Academy — a Rust course: network, memory, CPU, OS kernel. Lifetime access for 0.2 SOL."
+  }
+};
+
+(function () {
+  var buttons = document.querySelectorAll(".lang button");
+  var metaDesc = document.querySelector('meta[name="description"]');
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.title = TEXT[lang].title;
+    if (metaDesc) metaDesc.setAttribute("content", TEXT[lang].desc);
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved === "en" || saved === "ru") setLang(saved);
+})();
+</script>
+</body>
+</html>
